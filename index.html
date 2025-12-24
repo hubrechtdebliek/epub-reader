@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>EPUB Reader</title>
+
+<script src="https://unpkg.com/epubjs/dist/epub.min.js"></script>
+
+<style>
+  body { margin: 0; }
+  #viewer { height: 100vh; }
+  #controls {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="viewer"></div>
+
+<div id="controls">
+  <button onclick="rendition.prev()">◀</button>
+  <button onclick="rendition.next()">▶</button>
+</div>
+
+<script>
+  var book = ePub("boek.epub");
+
+  var rendition = book.renderTo("viewer", {
+    flow: "paginated",
+    spread: "none"
+  });
+
+  rendition.display();
+</script>
+
+</body>
+</html>
